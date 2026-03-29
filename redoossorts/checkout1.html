@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<!-- IA#2 - EduPath Online Tutoring | Checkout Page -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout — EduPath</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+
+ <link rel="stylesheet" href="../redoossorts/style1.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar">
+        <a href="index1.html" class="logo">Edu<span>Path</span></a>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index1.html">Home</a></li>
+          <li><a href="products1.html">Courses</a></li>
+          <li><a href="about1.html">About Us</a></li>
+          <li><a href="login1.html">Login</a></li>
+          <li><a href="register1.html">Register</a></li>
+        </ul>
+        <div class="nav-right">
+          <a href="cart1.html" class="cart-icon" aria-label="Cart"><span class="cart-badge">0</span></a>
+          <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- PAGE BANNER -->
+  <div class="page-banner">
+    <div class="container">
+      <nav class="breadcrumb">
+        <a href="index1.html">Home</a>  <a href="cart1.html">Cart</a>  <span>Checkout</span>
+      </nav>
+      <h1>Checkout</h1>
+      <p>Enter your details to complete enrolment</p>
+    </div>
+  </div>
+
+  <!-- CHECKOUT MAIN -->
+  <main>
+    <div class="container">
+      <div class="checkout-layout">
+
+        <!-- LEFT: Form -->
+        <div>
+          <!-- Shipping / Personal Details -->
+          <div class="checkout-block">
+            <h3><span class="step-num">1</span> Your Details</h3>
+            
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="cfn">First Name</label>
+                  <input type="text" id="cfn" placeholder="Jane" />
+                </div>
+                <div class="form-group">
+                  <label for="cln">Last Name</label>
+                  <input type="text" id="cln" placeholder="Doe" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="cemail">Email Address</label>
+                <input type="email" id="cemail" placeholder="jane@example.com" />
+              </div>
+
+              <div class="form-group">
+                <label for="cphone">Phone Number</label>
+                <input type="tel" id="cphone" placeholder="+1 876 555 0000" />
+              </div>
+
+              <div class="form-group">
+                <label for="caddress">Address</label>
+                <input type="text" id="caddress" placeholder="12 Main Street, Kingston" />
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="ccity">City</label>
+                  <input type="text" id="ccity" placeholder="Kingston" />
+                </div>
+                <div class="form-group">
+                  <label for="cparish">Parish</label>
+                  <select id="cparish">
+                    <option value="">Select Parish</option>
+                    <option>Kingston</option>
+                    <option>St. Andrew</option>
+                    <option>St. Thomas</option>
+                    <option>Portland</option>
+                    <option>St. Mary</option>
+                    <option>St. Ann</option>
+                    <option>Trelawny</option>
+                    <option>St. James</option>
+                    <option>Hanover</option>
+                    <option>Westmoreland</option>
+                    <option>St. Elizabeth</option>
+                    <option>Manchester</option>
+                    <option>Clarendon</option>
+                    <option>St. Catherine</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Payment section -->
+              <h3 style="margin-top:20px;"><span class="step-num">2</span> Payment</h3>
+
+              <div class="form-group">
+                <label for="payMethod">Payment Method</label>
+                <select id="payMethod">
+                  <option value="card">Credit / Debit Card</option>
+                  <option value="cod">Pay on Account</option>
+                  <option value="transfer">Bank Transfer</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="amountPaid">Amount Being Paid (USD)</label>
+                <input type="text" id="amountPaid" readonly
+                       style="background:var(--bg-alt);cursor:not-allowed;" />
+              </div>
+
+              <!-- Buttons -->
+              <div class="checkout-btns">
+                <button type="submit" class="btn btn-gold" id="confirmBtn">Confirm Order</button>
+                <button type="button" class="btn btn-outline" id="cancelBtn">Cancel</button>
+                <button type="button" class="btn btn-danger" id="clearFormBtn">Clear All</button>
+              </div>
+
+            </form>
+          </div>
+        </div>
+
+        <!-- RIGHT: Order Summary -->
+        <aside class="order-card">
+          <h3>Order Summary</h3>
+          <!-- a - DOM: line items injected here -->
+          <div id="orderLines"></div>
+
+          <div style="margin-top:14px;">
+            <div class="sum-row"><span class="lbl">Subtotal</span><span id="coSub">$0.00</span></div>
+            <div class="sum-row"><span class="lbl">Discount (10%)</span><span id="coDis" style="color:var(--success);">-$0.00</span></div>
+            <div class="sum-row"><span class="lbl">GCT (15%)</span><span id="coTax">$0.00</span></div>
+            <div class="sum-row total"><span class="lbl">Total</span><span id="coTotal">$0.00</span></div>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      
+    </div>
+  </footer>
+
+
+</body>
+</html>
